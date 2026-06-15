@@ -79,7 +79,22 @@ The dashboard is mobile-optimized. All 7 tabs are accessible without horizontal 
 
 ---
 
+---
+
+### Why did a game disappear from my Wanted Queue?
+
+v1.2.7+ automatically removes games from the queue when all their campaigns have expired or all drops are claimed. This keeps the queue clean without manual maintenance. If you want the game back, re-add it from Settings → Games to Watch.
+
+---
+
+### How do I see what drops a campaign offers?
+
+Click the campaign name in the Inventory tab — a popup shows all drops with images, progress bars, and status. Click **▸ N drops left** to see only unclaimed drops.
+
+---
+
 ## Getting Help
 
 - [GitHub Issues](https://github.com/SimpliAj/twitchdropsminer/issues)
+- [Discord Support](https://discord.gg/X5YKZBh9xV)
 - [Original Project](https://github.com/rangermix/TwitchDropsMiner)

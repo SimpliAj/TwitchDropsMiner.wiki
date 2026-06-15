@@ -1,6 +1,17 @@
 # Multi-Account Parallel Mode
 
-Run two Twitch accounts simultaneously — each as a fully independent miner with its own data, settings, and web dashboard.
+Run unlimited Twitch accounts simultaneously — each as a fully independent miner with its own data, settings, and web dashboard.
+
+---
+
+## Dynamic Instance Management (v1.2.7+)
+
+The easiest way to manage instances is from the **System → Instances** tab in the dashboard:
+
+- Click **+ Add Instance** to spawn a new miner process (port auto-assigned, Nginx auto-updated)
+- Click **✕ Remove** to stop an instance and remove it from the routing (instance 1 cannot be removed)
+- A warning banner appears when running 3+ instances on one IP — Twitch may flag the account
+- All changes take effect immediately without editing any config files
 
 ---
 
@@ -10,8 +21,9 @@ Run two Twitch accounts simultaneously — each as a fully independent miner wit
 |----------|------|----------|-----------|
 | Account 1 | 8080 | `data/` | `/` |
 | Account 2 | 8082 | `data2/` | `/acc2/` |
+| Account N | 8080+(N-1)×2 | `dataN/` | `/accN/` |
 
-Both instances run in parallel. Nginx routes requests to the correct instance based on path.
+All instances run in parallel. Nginx routes requests to the correct instance based on path.
 
 ---
 

@@ -23,13 +23,16 @@
 
 - **Stream-less mining** — no bandwidth used for video
 - **Web dashboard** — full control from any browser
-- **Multi-account parallel** — two accounts running simultaneously
+- **Dynamic instance management** — add/remove unlimited parallel accounts from the dashboard
+- **Campaign drops modal** — click a campaign to see all drops with images and progress
+- **Uniform inventory cards** — 3-column grid, all cards same height, farm toggle with labels
+- **Wanted queue auto-cleanup** — expired/finished games removed automatically
 - **Discord bot** — live stats embed, slash commands per server
 - **Discord webhooks** — drop + channel points notifications
 - **Idle watch** — earn channel points even when no drops are active
-- **Channel Points tab** — persistent history across sessions
+- **Channel Points total** — Analytics shows total session points farmed across all accounts
 - **Password protection** — lock the web UI with `WEB_PASSWORD`
-- **Mobile-first design** — all 7 tabs accessible without scrolling
+- **Mobile-first design** — all tabs accessible without scrolling, compact progress bars
 
 ---
 

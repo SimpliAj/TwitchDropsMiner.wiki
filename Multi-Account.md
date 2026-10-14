@@ -6,7 +6,7 @@ Run unlimited Twitch accounts simultaneously — each as a fully independent min
 
 ## Dynamic Instance Management (v1.2.7+)
 
-The easiest way to manage instances is from the **System → Instances** tab in the dashboard:
+The easiest way to manage instances is from **Settings → System → Instances** in the dashboard:
 
 - Click **+ Add Instance** to spawn a new miner process (port auto-assigned, Nginx auto-updated)
 - Click **✕ Remove** to stop an instance and remove it from the routing (instance 1 cannot be removed)
@@ -95,10 +95,11 @@ services:
 
 ## Account Switcher
 
-The web dashboard shows both accounts at the top:
+The sidebar lists all accounts under **Accounts** (on phones: open the menu with ☰):
 
-- Buttons display the **Twitch username** of the logged-in account (e.g. `simpliaj`, `hora`)
-- Click a button to switch the dashboard view to that account
+- Entries display the **Twitch username** of the logged-in account (e.g. `simpliaj`, `hora`); the current one has a green dot
+- Click an entry to switch the dashboard view to that account
+- Each account logs in separately: open its dashboard and use the command shown in its Login panel (the address includes `/acc2` etc.)
 - Each account has fully **isolated data and settings**
 - The URL parameter `?acc=2` also switches to Account 2 directly
 
@@ -117,10 +118,10 @@ Or use Nginx (recommended) to expose only port 80/443 and route internally.
 
 ## Rename Accounts
 
-In the dashboard: **System → Accounts** → click ✏️ next to an account to rename it. The name appears in Discord bot footers and embeds.
+In the dashboard: **Settings → System → Accounts** → click ✏️ next to an account to rename it. The name appears in Discord bot footers and embeds.
 
 ---
 
 ## Shared Accounts Folder
 
-Both instances share the `data/accounts/` directory so you can switch which Twitch account each instance uses from the **System → Accounts** tab without managing separate credential files.
+Both instances share the `data/accounts/` directory so you can switch which Twitch account each instance uses from **Settings → System → Accounts** without managing separate credential files.

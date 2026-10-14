@@ -57,7 +57,7 @@ Generate a new one: **Settings → Discord Bot → Generate Code**. Each code is
 
 ### Reload vs Restart
 
-- **Reload Campaigns** (System tab) — refreshes the drop campaign list without restarting the miner process. Use this when new campaigns become available.
+- **Reload Campaigns** (Settings → System) — refreshes the drop campaign list without restarting the miner process. Use this when new campaigns become available.
 - **Restart Miner** — fully restarts the Python process. Use this if something seems stuck.
 
 ### Skip Game
@@ -75,7 +75,7 @@ The **Check for Drops** button in the Main tab manually triggers a campaign refr
 
 ### Mobile Dashboard
 
-The dashboard is mobile-optimized. All 7 tabs are accessible without horizontal scrolling. Bookmark the URL to your home screen for quick access.
+The dashboard adapts to phones, tablets and wide monitors. On phones and tablets the navigation and account list open from the ☰ menu in the top bar. Bookmark the URL to your home screen for quick access.
 
 ---
 

@@ -8,7 +8,7 @@
 
 | Page | Description |
 |------|-------------|
-| [Getting Started](Getting-Started) | Login, link accounts, first run |
+| [Getting Started](Getting-Started) | Install, login, link accounts, first run |
 | [Drop Mining](Drop-Mining) | How auto/manual mining works |
 | [Multi-Account](Multi-Account) | Run two accounts in parallel |
 | [Channel Points](Channel-Points) | Auto-claim, idle watch, history |
@@ -25,14 +25,15 @@
 - **Web dashboard** — full control from any browser
 - **Dynamic instance management** — add/remove unlimited parallel accounts from the dashboard
 - **Campaign drops modal** — click a campaign to see all drops with images and progress
-- **Uniform inventory cards** — 3-column grid, all cards same height, farm toggle with labels
+- **Uniform inventory cards** — as many columns as fit your screen, all cards same height, farm toggle with labels
 - **Wanted queue auto-cleanup** — expired/finished games removed automatically
 - **Discord bot** — live stats embed, slash commands per server
 - **Discord webhooks** — drop + channel points notifications
 - **Idle watch** — earn channel points even when no drops are active
 - **Channel Points total** — Analytics shows total session points farmed across all accounts
 - **Password protection** — lock the web UI with `WEB_PASSWORD`
-- **Mobile-first design** — all tabs accessible without scrolling, compact progress bars
+- **Admin-style dashboard** — sidebar navigation, works on phones (☰ menu), tablets and wide monitors
+- **Simple login** — a normal browser window on your own PC (TDM opens it, or a one-line command for servers)
 
 ---
 

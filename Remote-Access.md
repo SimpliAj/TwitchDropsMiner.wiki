@@ -56,9 +56,13 @@ TDM_PORT=8080 WEB_PASSWORD=mysecretpassword pm2 start "python main.py" --name tw
 
 The dashboard will show a login screen. The session lasts **30 days** (cookie-based).
 
+### Logging in to Twitch on a remote server
+
+When TDM runs on a server, its **Login** panel shows a one-line command with the server's address. Run it on your own PC; it opens a normal browser window for the Twitch login and asks for this dashboard password if one is set. Prefer https for this: on plain http the session and password travel unencrypted (the panel warns about it).
+
 ### Change Password
 
-1. Go to **Settings → Security**
+1. Go to **Settings → Login & Password**
 2. Enter new password → Save
 
 ---
@@ -67,7 +71,7 @@ The dashboard will show a login screen. The session lasts **30 days** (cookie-ba
 
 After logging in, the browser stores a 30-day session cookie. You stay logged in across browser restarts until:
 - The cookie expires
-- You click **System → Logout**
+- You click **Settings → System → Logout**
 - The server restarts with a different `WEB_PASSWORD`
 
 ---

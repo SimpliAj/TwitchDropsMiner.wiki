@@ -4,14 +4,18 @@ Run unlimited Twitch accounts simultaneously — each as a fully independent min
 
 ---
 
-## Dynamic Instance Management (v1.2.7+)
+## Windows and macOS apps
 
-The easiest way to manage instances is from **Settings → System → Instances** in the dashboard:
+**Settings → Accounts → Instances → Add parallel account** starts another copy of the app with its own window and data folder. See [Desktop Apps](Desktop-Apps).
 
-- Click **+ Add Instance** to spawn a new miner process (port auto-assigned, Nginx auto-updated)
-- Click **✕ Remove** to stop an instance and remove it from the routing (instance 1 cannot be removed)
-- A warning banner appears when running 3+ instances on one IP — Twitch may flag the account
-- All changes take effect immediately without editing any config files
+## Docker and source: instances in the dashboard
+
+**Settings → Accounts → Instances** (each instance is a separate process with its own Twitch session):
+
+- **+ Add Instance** starts a new miner process.
+- The ✕ button stops an instance; its data is kept.
+- **Register** an instance you already run yourself (custom port, other host or container); nothing is started or changed.
+- Running several accounts from one IP can look suspicious to Twitch; keep the number small.
 
 ---
 
@@ -118,10 +122,10 @@ Or use Nginx (recommended) to expose only port 80/443 and route internally.
 
 ## Rename Accounts
 
-In the dashboard: **Settings → System → Accounts** → click ✏️ next to an account to rename it. The name appears in Discord bot footers and embeds.
+In the dashboard: **Settings → Accounts → Twitch Accounts** → click ✏️ next to an account to rename it. The name appears in Discord bot footers and embeds.
 
 ---
 
 ## Shared Accounts Folder
 
-Both instances share the `data/accounts/` directory so you can switch which Twitch account each instance uses from **Settings → System → Accounts** without managing separate credential files.
+Both instances share the `data/accounts/` directory so you can switch which Twitch account each instance uses from **Settings → Accounts** without managing separate credential files. Switching and renaming saved logins is under **Settings → Accounts → Twitch Accounts**.

@@ -6,7 +6,7 @@ Control your miner from Discord with slash commands and a live-updating dashboar
 
 ## Setup
 
-**Step 1** — In the web dashboard: **Settings → Discord Bot** → click **Generate Code**
+**Step 1** — In the web dashboard: **Settings → Notifications → Discord Bot** → click **Generate code**
 
 You'll see:
 - Your dashboard URL (e.g. `http://your-server:8080`)
@@ -45,7 +45,7 @@ You'll see:
 - Last drop claimed
 - Control buttons: Pause/Resume, Reload Campaigns
 
-The embed footer shows the **account name** configured in **System → Accounts** (not just "Account 1").
+The embed footer shows the **account name** set in **Settings → Accounts → Twitch Accounts**.
 
 ---
 
@@ -57,7 +57,7 @@ The bot supports multiple Discord servers simultaneously. Each server must run `
 
 ## Profile Name (Footer)
 
-The name shown in the embed footer and notifications is the **account label** set in **System → Accounts → ✏️ rename**.
+The name shown in the embed footer and notifications is the **account label** set in **Settings → Accounts → Twitch Accounts → ✏️ rename**.
 
 For multi-account setups, run `/link` separately for each account's URL so each bot pairing tracks the correct account.
 
@@ -66,6 +66,6 @@ For multi-account setups, run `/link` separately for each account's URL so each 
 ## Regenerating the Pairing Code
 
 If the 10-minute window expires before you can run `/link`:
-1. Go back to **Settings → Discord Bot**
-2. Click **Generate Code** again
+1. Go back to **Settings → Notifications → Discord Bot**
+2. Click **Generate code** again
 3. Use the new code in `/link`

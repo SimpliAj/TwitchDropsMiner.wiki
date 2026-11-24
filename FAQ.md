@@ -10,10 +10,11 @@ Using automation tools for drop mining is a gray area. This tool mimics normal w
 
 ### Why aren't my drops progressing?
 
-1. **Game account not linked** — go to [twitch.tv/drops/campaigns](https://www.twitch.tv/drops/campaigns) and link the required game account
-2. **Campaign not eligible** — some campaigns require a linked game account or subscription
-3. **No live channels** — the game may have no live channels eligible for drops right now
-4. **Drop already claimed** — check the Inventory tab to see if you already have it
+1. **Game account not linked**: link it at [twitch.tv/drops/campaigns](https://www.twitch.tv/drops/campaigns). Game items of unlinked campaigns wait until you link.
+2. **Subscription needed**: sub drops cannot be earned by watching.
+3. **No live channels**: the game may have no eligible live channel right now.
+4. **Already claimed**: check **Inventory**.
+5. **Watching the same account elsewhere**: close other Twitch tabs and apps on that account.
 
 ---
 
@@ -21,7 +22,7 @@ Using automation tools for drop mining is a gray area. This tool mimics normal w
 
 - All drops for your priority games may already be claimed
 - The campaigns may not be live right now (check Twitch campaigns page)
-- Add more games to the priority queue in Settings
+- Add more games under **Settings → Games**, or switch off **Priority list only** to let the miner fall back to other games with drops
 
 ---
 
@@ -43,13 +44,13 @@ The miner logs this as "Idle (followed): 0 live followed channels" — it's not 
 
 ### How do I rename my account in the bot footer?
 
-Go to **System → Accounts** → click ✏️ next to your account → enter a name → save. This name appears in all Discord notifications and embeds.
+Go to **Settings → Accounts → Twitch Accounts** → click ✏️ next to your account → enter a name → save. This name appears in all Discord notifications and embeds.
 
 ---
 
 ### The pairing code expired before I could use it
 
-Generate a new one: **Settings → Discord Bot → Generate Code**. Each code is valid for 10 minutes.
+Generate a new one: **Settings → Notifications → Discord Bot → Generate code**. Each code is valid for 10 minutes.
 
 ---
 
@@ -57,21 +58,21 @@ Generate a new one: **Settings → Discord Bot → Generate Code**. Each code is
 
 ### Reload vs Restart
 
-- **Reload Campaigns** (Settings → System) — refreshes the drop campaign list without restarting the miner process. Use this when new campaigns become available.
-- **Restart Miner** — fully restarts the Python process. Use this if something seems stuck.
+- **Check for Drops** (Main page) searches campaigns again without restarting.
+- **Restart** (**Settings → System**) restarts the miner. Use it if something seems stuck.
 
 ### Skip Game
 
-Use **Skip Game** when a game has drops but you're not interested in them this session. The game isn't excluded permanently — it comes back after a miner restart.
+Use **Skip Current Game** (Main page) to skip a game for this session. It is not removed from your list.
 
 ### Priority Queue Power Tips
 
-- Put games with **time-limited** or **rare** drops at the top
-- Games with "all access" drops (no sub required) are generally easier to get
+- Put games with **time-limited** or **rare** drops at the top, or let **Auto-prioritize by campaign end date** do it
+- Block single drops with the block button next to the active drop, or ignore a whole campaign in **Inventory**
 
 ### Check for Drops Shortcut
 
-The **Check for Drops** button in the Main tab manually triggers a campaign refresh — same as pressing F5 but without reloading the page.
+**Check for Drops** on the Main page stops idle watching and refreshes the campaigns.
 
 ### Mobile Dashboard
 
@@ -83,13 +84,57 @@ The dashboard adapts to phones, tablets and wide monitors. On phones and tablets
 
 ### Why did a game disappear from my Wanted Queue?
 
-v1.2.7+ automatically removes games from the queue when all their campaigns have expired or all drops are claimed. This keeps the queue clean without manual maintenance. If you want the game back, re-add it from Settings → Games to Watch.
+TDM removes games from the queue when all their campaigns have ended or all drops are claimed, and does not offer games with nothing left to earn. To get one back, re-add it under **Settings → Games**.
 
 ---
 
 ### How do I see what drops a campaign offers?
 
-Click the campaign name in the Inventory tab — a popup shows all drops with images, progress bars, and status. Click **▸ N drops left** to see only unclaimed drops.
+Click the campaign name in **Inventory** — a popup shows all drops with images, progress bars, and status. Click **▸ N drops left** to see only unclaimed drops.
+
+---
+
+---
+
+### Drops show "Claim manually" or "failed integrity check"
+
+Twitch refused the claim because of the Client-Integrity token. Check **Settings → System → Twitch integrity check**. On a Raspberry Pi or other ARM device, set up an [Integrity Helper](Integrity-Helper). Until it works, use the **Ready to claim manually** list on the Main page.
+
+---
+
+### I get "421 Misdirected Request"
+
+You opened the dashboard through a domain name. Add it with `ALLOWED_HOSTS`, see [Remote Access](Remote-Access).
+
+---
+
+### The miner restarted by itself
+
+A memory guard restarts it before it uses more than half your RAM (at most 2 GB), to protect the computer. If it happens often, download the logs (**Settings → System → Diagnostics**) and open an issue.
+
+---
+
+### macOS says the app is damaged
+
+It is not; the app is just not notarized. See [Desktop Apps](Desktop-Apps).
+
+---
+
+### Windows in-app update fails (v1.8.29 to v1.8.32)
+
+Those versions could not replace their own folder. Install v1.9.0 once by hand, see [Desktop Apps](Desktop-Apps).
+
+---
+
+### Which browser do I need?
+
+Chrome, Edge, Brave or Chromium (on Windows also another Chromium-based default browser) for the apps' login, token and window. Firefox and Safari only to view the dashboard. See [Desktop Apps](Desktop-Apps).
+
+---
+
+### Is a campaign like the GTA VI daily chest supported?
+
+Yes, see [Reward Campaigns](Reward-Campaigns). Badges without any campaign need [Daily Watch](Daily-Watch).
 
 ---
 

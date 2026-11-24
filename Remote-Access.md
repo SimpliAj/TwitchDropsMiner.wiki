@@ -62,16 +62,22 @@ When TDM runs on a server, its **Login** panel shows a one-line command with the
 
 ### Change Password
 
-1. Go to **Settings → Login & Password**
+1. Go to **Settings → Accounts → Login & Password**
 2. Enter new password → Save
 
 ---
+
+## Allowed hosts
+
+Against DNS rebinding the dashboard only answers requests whose `Host` is an IP address, `localhost`, a single-label name (such as a Docker service name) or a `.local`, `.internal` or `.home.arpa` name. If you open it through a real domain (reverse proxy, a Tailscale `ts.net` name), set `ALLOWED_HOSTS=tdm.example.com` (comma-separated, no scheme or port) or `PUBLIC_BASE_URL=https://tdm.example.com`. Otherwise you get `421 Misdirected Request`.
+
+The dashboard also only accepts cross-site requests from its own pages. Proxy passwords are masked in the dashboard, API and logs.
 
 ## Session Cookie
 
 After logging in, the browser stores a 30-day session cookie. You stay logged in across browser restarts until:
 - The cookie expires
-- You click **Settings → System → Logout**
+- You log out (**Settings → Accounts → Session**)
 - The server restarts with a different `WEB_PASSWORD`
 
 ---

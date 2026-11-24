@@ -1,98 +1,101 @@
 # Getting Started
 
-## Prerequisites
+## Pick an install
 
-- Python 3.12+ installed (or Docker, see the README)
-- Google Chrome (or Edge) — on a PC with a desktop TDM opens it for the login; on a headless server the bundled Chromium plus `xvfb` is used for Twitch's integrity check
-- PM2 (optional, for background running)
-- A Twitch account with drop campaigns linked
+| Install | Good for | Details |
+|---------|----------|---------|
+| Windows or macOS app | A normal PC, no Docker or Python | [Desktop Apps](Desktop-Apps) |
+| Docker | A server, NAS or Raspberry Pi | below |
+| From source | Development, or no Docker | below |
 
----
+You need a Twitch account. Drops are only earned for games whose account you have linked (see below).
 
-## Installation
+### Docker
 
-### From Source (Recommended)
+```yaml
+# docker-compose.yml
+services:
+  twitch-drops-miner:
+    image: gitsimpliaj/twitch-drops-miner:latest
+    container_name: twitch-drops-miner
+    init: true
+    stop_grace_period: 30s
+    shm_size: 256m
+    ports:
+      - "8080:8080"
+    volumes:
+      - ./data:/app/data
+    environment:
+      - TZ=Europe/Vienna
+      - WEB_PASSWORD=yourpassword   # optional, recommended when reachable from outside
+    restart: always
+```
+
+```bash
+docker compose up -d
+```
+
+The image is also on GHCR: `ghcr.io/simpliaj/twitchdropsminer:latest`. The port comes from `TDM_PORT`, then `PORT`, then 8080; if you change it, change both sides of `ports:`. Update with `docker compose pull && docker compose up -d`.
+
+### From source
+
+Python 3.12+:
 
 ```bash
 git clone https://github.com/SimpliAj/twitchdropsminer.git
 cd twitchdropsminer
 pip install -e .
 playwright install chromium
-```
-
-On a headless Linux server also install `xvfb` and `procps` (`sudo apt-get install -y xvfb procps`).
-
-### Run
-
-```bash
-# Single account
 python main.py
-
-# With custom port
-TDM_PORT=8080 python main.py
-
-# With PM2 (background)
-pm2 start "python main.py" --name twitchdrops
 ```
 
----
-
-## First Login
-
-1. Open the dashboard at `http://localhost:8080` (or your server's address)
-2. **TDM runs on this PC:** a normal browser window opens on the Twitch login page by itself — log in there (2FA/CAPTCHA included).
-3. **TDM runs on a server/VPS:** the **Login** panel on the Main page shows a ready-made command with your dashboard's address filled in. Run it on your own PC (needs Python 3 and Google Chrome or Edge):
-
-   ```bash
-   python -c "import urllib.request as u;exec(u.urlopen('https://your-tdm.example/login-helper.py').read())" https://your-tdm.example
-   ```
-
-   A browser window opens, you log in to Twitch, and if the dashboard has a password you're asked for it in the terminal. On Windows use `py`, on macOS/Linux `python3` if `python` isn't found.
-4. The Login panel shows your Twitch name when the login succeeded.
-
-> Twitch rejects remote-controlled browsers, so the login always happens in an ordinary browser window. The old device-code login was removed.
-
-> The session is saved to `cookies.jar`. As long as this file exists, you won't need to log in again.
+On a headless Linux server also install `xvfb` and `procps`. Use `TDM_PORT=8081 python main.py` for another port. PM2 works too: `pm2 start "python main.py" --name twitchdrops`.
 
 ---
 
-## Link Your Game Accounts
+## First login
 
-Before drops can be earned, you must link the game account to your Twitch account:
+Open the dashboard at `http://localhost:8080` (or your server's address).
 
-1. Go to [twitch.tv/drops/campaigns](https://www.twitch.tv/drops/campaigns)
-2. Find a campaign for a game you want
-3. Click **Connect** and follow the game's linking flow
-4. Return to the dashboard — the campaign will appear in the **Main** tab
+- **TDM runs on your PC:** a normal browser window opens on the Twitch login page by itself. Log in there, including 2FA.
+- **TDM runs on a server, NAS or in Docker:** the **Login** panel on the Main page shows a ready-made command with your dashboard's address. Run it on your own PC (needs Python 3 and Chrome or Edge):
 
----
+  ```bash
+  python -c "import urllib.request as u;exec(u.urlopen('https://your-tdm.example/login-helper.py').read())" https://your-tdm.example
+  ```
 
-## Configure Priority Games
+  A browser window opens, you log in, and the session is sent to TDM. If the dashboard has a password, the command asks for it. On Windows use `py`, on macOS/Linux `python3` if `python` is not found.
 
-The miner follows a priority queue. Games listed higher are mined first.
+The Login panel then shows your Twitch name. The session is saved, so you only log in again when Twitch ends it.
 
-1. Go to **Settings → Games to Watch**
-2. Add games in order of preference
-3. The miner will focus on the highest-priority game that has active drops
+Twitch rejects remote-controlled browsers, so the login always happens in an ordinary browser window. The old device-code login no longer exists.
 
 ---
 
-## Monitor Progress
+## Link your game accounts
 
-The navigation sits in the sidebar on the left (on phones and tablets: tap ☰ to open it).
+1. Open [twitch.tv/drops/campaigns](https://www.twitch.tv/drops/campaigns).
+2. Pick a campaign and click **Connect**, then follow the game's linking steps.
+3. Back in the dashboard the campaign shows up under **Inventory**.
+
+---
+
+## Choose games
+
+Go to **Settings → Games**. Move games from **Available Games** to **Selected Games** and drag them into order: the miner mines the first game that has an earnable drop. See [Drop Mining](Drop-Mining) for the details.
+
+---
+
+## The dashboard
+
+The navigation is in the sidebar (on phones and tablets: the menu button in the top bar).
 
 | Page | What you see |
-|-----|-------------|
-| **Main** | Live status, stats, controls, drop progress, channels, wanted queue |
-| **Inventory** | All campaigns + drop status |
-| **Settings** | All configuration, incl. the **System** section (instances, diagnostics, password) |
-| **Analytics** | Claimed drops history, channel points, predictions |
-| **Help** | This documentation, in-app |
+|------|--------------|
+| **Main** | Status, controls, current drop, channels, wanted queue, drops waiting to be claimed by hand |
+| **Inventory** | All campaigns with filters |
+| **Settings** | Tabs: Games, Mining, Points & Bets, Notifications, Accounts, System |
+| **Analytics** | Claimed drops, channel points, predictions history |
+| **Help** | Short in-app help |
 
----
-
-## Next Steps
-
-- [Multi-Account Setup](Multi-Account) — run two accounts in parallel
-- [Discord Bot](Discord-Bot) — get notified and control from Discord
-- [Remote Access](Remote-Access) — access dashboard from anywhere
+Do not watch Twitch on the same account while the miner runs; it can disturb drop progress.

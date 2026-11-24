@@ -32,7 +32,7 @@ The token browser runs on an invisible desktop. On PCs where that does not work 
 
 ## Updates
 
-When a new version is out, a note appears at the bottom of the dashboard. Click it, then **Install and restart**. The app downloads the zip for your platform from the GitHub release, checks it against the published SHA256 checksum, replaces itself and restarts. Nothing installs without your click, and your data is not touched. If the app sits in a folder it cannot write to, it says so; move it or update by hand.
+When a new version is out, the update window opens by itself the next time you open the app (once per version). **Later** closes it; the note at the bottom of the dashboard opens it again. Click **Install and restart**. The app downloads the zip for your platform from the GitHub release, checks it against the published SHA256 checksum, replaces itself and restarts. Nothing installs without your click, and your data is not touched. If the app sits in a folder it cannot write to, it says so; move it or update by hand.
 
 Parallel copies are stopped before an update and started again afterwards.
 

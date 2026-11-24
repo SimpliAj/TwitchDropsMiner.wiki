@@ -99,3 +99,13 @@ The navigation is in the sidebar (on phones and tablets: the menu button in the 
 | **Help** | Short in-app help |
 
 Do not watch Twitch on the same account while the miner runs; it can disturb drop progress.
+
+## Updating
+
+When a new version is out, the dashboard shows an update window once per version (later via the footer link). What the button does depends on how you installed:
+
+- **Windows/macOS app**: installs the update and restarts. See [Desktop Apps](Desktop-Apps).
+- **git clone**: runs `git pull` (fast-forward only), reinstalls dependencies if `pyproject.toml` changed, and restarts. If the pull fails (local changes), nothing is changed.
+- **Zip download (no git)**: opens the latest release; replace the program files and keep your `data/` folder.
+- **Docker**: `docker compose pull && docker compose up -d`.
+

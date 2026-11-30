@@ -16,7 +16,7 @@ SimpliAj's fork of TwitchDropsMiner: it earns Twitch drops without playing any v
 | [Predictions](Predictions) | Auto-bet strategies and recommended settings |
 | [Integrity Helper](Integrity-Helper) | Fix rejected tokens on Raspberry Pi / ARM |
 | [Backup & Restore](Backup-Restore) | Move your data between installs |
-| [Discord Bot](Discord-Bot) | Slash commands, live embed |
+| [Discord Bot](Discord-Bot) | Connect from anywhere (no public URL), notifications, live dashboard card |
 | [Discord Webhook](Discord-Webhook) | Notifications without a bot |
 | [Remote Access](Remote-Access) | Password, reverse proxy, allowed hosts |
 | [FAQ](FAQ) | Common problems |

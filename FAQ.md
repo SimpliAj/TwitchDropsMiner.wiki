@@ -50,11 +50,11 @@ Go to **Settings → Accounts → Twitch Accounts** → click ✏️ next to you
 
 ### The pairing code expired before I could use it
 
-Generate a new one: **Settings → Notifications → Discord Bot → Generate code**. Each code is valid for 10 minutes.
+Click **Connect Discord** again under **Settings → Notifications → Discord Bot**. Each code is valid for 10 minutes and works once.
 
----
+### Does the Discord bot work on a Raspberry Pi or home PC?
 
-## Tips & Tricks
+Yes. With **Connect Discord** the miner connects out to the bot, so no public URL or port forwarding is needed. See [Discord Bot](Discord-Bot).
 
 ### Reload vs Restart
 

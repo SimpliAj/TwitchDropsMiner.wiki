@@ -25,8 +25,10 @@ The category name must match Twitch exactly. For example Battlefield REDSEC is i
 - **Mining Benefits**: choose which reward types to mine: Item, Badge, Emote, Other. **Other** is also what lets sitewide [Reward Campaigns](Reward-Campaigns) be mined.
 - **Reward Type Priority** (off by default): among drops you can earn right now, mine them in your chosen type order; earlier deadlines break ties.
 - **Mine unverified links**: also mine campaigns for which Twitch no longer reports whether your account is linked. Only enable it for games you really linked. Such games get a "LINK UNVERIFIED" flag in Selected Games.
-- **Drop Name Blacklist**, **Blacklisted Drop IDs** and **Blacklisted Games**: skip drops by keyword, by exact ID (use the block button next to an active drop) or keep games from being auto-added. A blocked drop is not claimed, except when a wanted drop needs it first.
-- To ignore a single campaign, click ignore on its card in **Inventory**. The game and its other campaigns keep going.
+- **Drop Name Blacklist** and **Blacklisted Drop IDs**: skip drops by keyword or by exact ID (use the block button next to an active drop). A blocked drop is not claimed, except when a wanted drop needs it first.
+- **Blacklisted Games**: a blacklisted game is never mined — none of its campaigns, **including new ones that appear later** — and is never auto-added to Games to Watch.
+- **Ignore one campaign**: click **🚫 Ignore** on its card in **Inventory**. Only that campaign is skipped; the game and its other campaigns keep going.
+- **Blacklist the whole game**: once a campaign is ignored, its card also shows **⛔ Blacklist game**. Click it to skip the game for good, including future campaigns. The card then shows **GAME BLACKLISTED**; **↩ Unblacklist game** (or removing it under **Settings → Games → Blacklisted Games**) mines it again. Blacklisting removes the game from Games to Watch; unblacklisting doesn't add it back.
 
 ## Manual mode, skip, pause (Main page)
 

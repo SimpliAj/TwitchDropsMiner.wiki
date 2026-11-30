@@ -68,7 +68,7 @@ Use **Skip Current Game** (Main page) to skip a game for this session. It is not
 ### Priority Queue Power Tips
 
 - Put games with **time-limited** or **rare** drops at the top, or let **Auto-prioritize by campaign end date** do it
-- Block single drops with the block button next to the active drop, or ignore a whole campaign in **Inventory**
+- Block single drops with the block button next to the active drop, ignore a whole campaign in **Inventory**, or blacklist the whole game there (**⛔ Blacklist game** on an ignored campaign) so its new campaigns are skipped too
 
 ### Check for Drops Shortcut
 

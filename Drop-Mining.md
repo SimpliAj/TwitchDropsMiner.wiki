@@ -39,7 +39,18 @@ The category name must match Twitch exactly. For example Battlefield REDSEC is i
 
 ## Claiming
 
-Drops are claimed automatically. If Twitch refuses a claim, the drop appears in **Ready to claim manually** on the Main page with a button that opens your Twitch drops inventory; TDM retries it later and, if Twitch accepts, claims it itself. Rejected claims are usually an integrity-token problem, see [Integrity Helper](Integrity-Helper) and the FAQ. Drops you claim by hand are counted in the drop history.
+Drops are claimed automatically by default. You can switch this off globally, per game or per campaign; the most specific setting wins: **campaign → game → global**.
+
+- **Global**: **Settings → Mining → Automatically claim rewards**. When off, earned drops stay in your Twitch inventory for you to claim yourself.
+- **Per game / per campaign**: click a campaign name in **Inventory**. At the top of the popup:
+  - **Game claim mode**: applies to every campaign of this game, including future ones.
+  - **Campaign claim mode**: applies only to this campaign and overrides the game setting.
+  - **Inherit (…)**: no own setting; uses the next level up. The text in brackets shows what that currently is.
+- **Exceptions list** (next version): under the global switch you can list games that behave the other way — e.g. "auto-claim everything except these games".
+
+A drop held for manual claiming shows **Ready to claim on Twitch**; claim it in your Twitch drops inventory. TDM keeps mining the next drops of the campaign. Drops that need an earlier drop claimed first show **Waiting for a prerequisite to be claimed** until you claim that one.
+
+If Twitch refuses a claim, the drop appears in **Ready to claim manually** on the Main page with a button that opens your Twitch drops inventory; TDM retries it later and, if Twitch accepts, claims it itself. Rejected claims are usually an integrity-token problem, see [Integrity Helper](Integrity-Helper) and the FAQ. Drops you claim by hand are counted in the drop history.
 
 ## Limits
 

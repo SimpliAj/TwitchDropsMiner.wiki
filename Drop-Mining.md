@@ -23,7 +23,8 @@ The category name must match Twitch exactly. For example Battlefield REDSEC is i
 ## Filters: Settings → Mining
 
 - **Mining Benefits**: choose which reward types to mine: Item, Badge, Emote, Other. **Other** is also what lets sitewide [Reward Campaigns](Reward-Campaigns) be mined.
-- **Reward Type Priority** (off by default): among drops you can earn right now, mine them in your chosen type order; earlier deadlines break ties.
+- **Reward Type Priority** (off by default): mine games grouped by your chosen reward-type order (badges first by default); earlier deadlines break ties. When off, your game order from Settings → Games is used exactly.
+- **Prefer followed channels** (off by default): when a channel you follow is live with drops for the game being mined, it is watched before other channels of that game. It is picked at the next channel choice, it doesn't switch away from a channel already being watched.
 - **Mine unverified links**: also mine campaigns for which Twitch no longer reports whether your account is linked. Only enable it for games you really linked. Such games get a "LINK UNVERIFIED" flag in Selected Games.
 - **Drop Name Blacklist** and **Blacklisted Drop IDs**: skip drops by keyword or by exact ID (use the block button next to an active drop). A blocked drop is not claimed, except when a wanted drop needs it first.
 - **Blacklisted Games**: a blacklisted game is never mined — none of its campaigns, **including new ones that appear later** — and is never auto-added to Games to Watch.
@@ -46,7 +47,7 @@ Drops are claimed automatically by default. You can switch this off globally, pe
   - **Game claim mode**: applies to every campaign of this game, including future ones.
   - **Campaign claim mode**: applies only to this campaign and overrides the game setting.
   - **Inherit (…)**: no own setting; uses the next level up. The text in brackets shows what that currently is.
-- **Exceptions list** (next version): under the global switch you can list games that behave the other way — e.g. "auto-claim everything except these games".
+- **Exceptions list**: under the global switch you can list games that behave the other way — e.g. "auto-claim everything except these games".
 
 A drop held for manual claiming shows **Ready to claim on Twitch**; claim it in your Twitch drops inventory. TDM keeps mining the next drops of the campaign. Drops that need an earlier drop claimed first show **Waiting for a prerequisite to be claimed** until you claim that one.
 
